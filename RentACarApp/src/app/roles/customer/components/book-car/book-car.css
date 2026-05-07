@@ -1,0 +1,102 @@
+.book-car-page {
+  background-color: #f8f8f8;
+  min-height: 91vh;
+  padding-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.book-car-container {
+  width: 90%;
+  max-width: 900px;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.spinner {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.book-form .form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+input[type="date"] {
+  padding: 8px 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.book-btn-container {
+  display: flex;
+  align-items: flex-end;
+}
+
+.book-btn-container button {
+  padding: 10px 20px;
+  font-weight: bold;
+  background-color: #108ee9;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.book-btn-container button:hover {
+  background-color: #0d7ac8;
+}
+
+.car-image-container {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.car-image-container img {
+  width: 415px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.car-details-container {
+  text-align: center;
+}
+
+.car-details-container h2 {
+  color: #108ee9;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.car-details-container p {
+  font-size: 1rem;
+  color: #555;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+hr {
+  margin: 20px 0;
+  border: 0.5px solid #ccc;
+}

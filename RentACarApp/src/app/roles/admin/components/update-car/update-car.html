@@ -1,0 +1,133 @@
+<div style="margin-top: 40px">
+
+  @if (isSpinning) {
+    <div class="spinner"><p>Working...</p></div>
+  }
+
+  <div class="parent">
+    <div class="child">
+
+      <div class="imgDiv">
+        <h2>Update Car</h2>
+      </div>
+
+      <form [formGroup]="updateForm" class="update-form">
+
+        <div class="file-upload-container">
+
+          @if (imagePreview || existingImage) {
+            <div class="image-preview">
+              <div class="circle-image">
+                <img [src]="imagePreview ? imagePreview : existingImage" class="preview-image" />
+              </div>
+            </div>
+          }
+
+          <label class="file-upload-label">
+            Select a File
+            <input type="file" accept="image/x-png,image/gif,image/jpeg" (change)="onFileSelected($event)" />
+          </label>
+        </div>
+
+        <div class="form-item">
+          <label for="brand">Select a Brand Name</label>
+
+          <select id="brand" formControlName="brand">
+            @for (brand of listOfBrands; track brand) {
+              <option [value]="brand">{{ brand }}</option>
+            }
+          </select>
+
+          @if (updateForm.controls['brand']?.invalid && updateForm.controls['brand']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="name">Name</label>
+          <input type="text" id="name" formControlName="name" />
+
+          @if (updateForm.controls['name']?.invalid && updateForm.controls['name']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="type">Select a Type</label>
+
+          <select id="type" formControlName="type">
+            @for (type of listOfType; track type) {
+              <option [value]="type">{{ type }}</option>
+            }
+          </select>
+
+          @if (updateForm.controls['type']?.invalid && updateForm.controls['type']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="transmission">Select a Transmission</label>
+
+          <select id="transmission" formControlName="transmission">
+            @for (t of listOfTransmission; track t) {
+              <option [value]="t">{{ t }}</option>
+            }
+          </select>
+
+          @if (updateForm.controls['transmission']?.invalid && updateForm.controls['transmission']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="color">Select a Color</label>
+
+          <select id="color" formControlName="color">
+            @for (color of listOfColor; track color) {
+              <option [value]="color">{{ color }}</option>
+            }
+          </select>
+
+          @if (updateForm.controls['color']?.invalid && updateForm.controls['color']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="modelYear">Model Year</label>
+          <input type="number" id="modelYear" formControlName="modelYear" />
+
+          @if (updateForm.controls['modelYear']?.invalid && updateForm.controls['modelYear']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="price">Price</label>
+          <input type="text" id="price" formControlName="price" />
+
+          @if (updateForm.controls['price']?.invalid && updateForm.controls['price']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" formControlName="description"></textarea>
+
+          @if (updateForm.controls['description']?.invalid && updateForm.controls['description']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="update-button">
+          <button type="button" class="btn-primary" (click)="updateCar()">
+            Update
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

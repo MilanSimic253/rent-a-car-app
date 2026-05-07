@@ -1,0 +1,110 @@
+<div class="container">
+
+  <div class="top-image">
+    <img src="../../../../../assets/images/1.jpg" alt="Top Image" />
+  </div>
+
+  <div class="search-form-container">
+
+    @if (isSpinning) {
+      <div class="spinner">
+        <p>Working...</p>
+      </div>
+    } @else {
+
+      <form [formGroup]="validateForm" class="dashboard-filter">
+
+        <div class="form-item">
+          <label for="brand">Brand</label>
+
+          <select id="brand" formControlName="brand">
+            @for (brand of listOfBrands; track brand) {
+              <option [value]="brand">{{ brand }}</option>
+            }
+          </select>
+
+          @if (validateForm.controls['brand']?.invalid && validateForm.controls['brand']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="type">Type</label>
+
+          <select id="type" formControlName="type">
+            @for (type of listOfType; track type) {
+              <option [value]="type">{{ type }}</option>
+            }
+          </select>
+
+          @if (validateForm.controls['type']?.invalid && validateForm.controls['type']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="color">Color</label>
+
+          <select id="color" formControlName="color">
+            @for (color of listOfColor; track color) {
+              <option [value]="color">{{ color }}</option>
+            }
+          </select>
+
+          @if (validateForm.controls['color']?.invalid && validateForm.controls['color']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item">
+          <label for="transmission">Transmission</label>
+
+          <select id="transmission" formControlName="transmission">
+            @for (t of listOfTransmission; track t) {
+              <option [value]="t">{{ t }}</option>
+            }
+          </select>
+
+          @if (validateForm.controls['transmission']?.invalid && validateForm.controls['transmission']?.touched) {
+            <p class="error-tip">This Input Is Required!</p>
+          }
+        </div>
+
+        <div class="form-item text-right">
+          <button type="button" class="submit-button" (click)="searchCar()">
+            Search Car
+          </button>
+        </div>
+
+      </form>
+
+      @if (cars.length > 0) {
+        <div class="cards-container">
+
+          @for (car of cars; track car) {
+            <div class="card">
+              <div class="card-img">
+                <img [src]="car.processedImg" alt="{{ car.brand }} - {{ car.name }}">
+              </div>
+
+              <div class="card-details">
+                <h4>{{ car.brand }} - {{ car.name }}</h4>
+                <p class="description">{{ car.description }}</p>
+                <hr>
+                <p class="specs">
+                  <strong>Price:</strong> Rs.{{ car.price }}<br>
+                  <strong>Color:</strong> {{ car.color }}<br>
+                  <strong>Transmission:</strong> {{ car.transmission }}<br>
+                  <strong>Type:</strong> {{ car.type }}<br>
+                  <strong>Year:</strong> {{ car.modelYear | date: 'yyyy' }}
+                </p>
+              </div>
+            </div>
+          }
+
+        </div>
+      }
+
+    }
+  </div>
+</div>

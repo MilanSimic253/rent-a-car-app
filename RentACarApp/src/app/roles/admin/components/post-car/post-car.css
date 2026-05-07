@@ -1,0 +1,110 @@
+.container {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-size: 18px;
+  color: #254e7a;
+  font-weight: bold;
+}
+
+.form-container {
+  width: 80%;
+  background-color: white;
+  padding: 50px;
+  border-radius: 5px;
+  box-shadow: 1px 1px 15px -7px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header h2 {
+  color: #254e7a;
+  font-weight: bold;
+}
+
+.row {
+  display: flex;
+  gap: 30px;
+}
+
+.col-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.col-right {
+  flex: 2;
+}
+
+.profile-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 5px;
+}
+
+.upload-label {
+  cursor: pointer;
+}
+
+input[type="file"] {
+  margin-top: 10px;
+}
+
+.form-item {
+  margin-bottom: 20px;
+}
+
+.form-item label {
+  font-weight: bold;
+  color: #254e7a;
+}
+
+.form-item input,
+.form-item select,
+.form-item textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.error-tip {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.submit-button {
+  padding: 10px 20px;
+  background-color: #254e7a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.submit-button:hover {
+  background-color: #003973;
+}

@@ -1,0 +1,134 @@
+<div class="container">
+
+  @if (isSpinning) {
+    <div class="spinner">
+      <p>Working...</p>
+    </div>
+  }
+
+  <div class="form-container">
+    <div class="header">
+      <h2>Post Car</h2>
+    </div>
+
+    <form [formGroup]="postCarForm">
+      <div class="row">
+
+        <div class="col-left">
+          <div class="profile-badge">
+
+            @if (selectedFile) {
+              <label class="upload-label">
+                <img [src]="imagePreview" alt="profile" class="profile" />
+              </label>
+            }
+
+            <input type="file"
+                   accept="image/x-png,image/gif,image/jpeg"
+                   (change)="onFileSelected($event)" />
+          </div>
+        </div>
+
+        <div class="col-right">
+
+          <div class="form-item">
+            <label>Select a Brand Name</label>
+
+            <select formControlName="brand">
+              @for (brand of listOfBrands; track brand) {
+                <option [value]="brand">{{ brand }}</option>
+              }
+            </select>
+
+            @if (postCarForm.controls['brand']?.invalid && postCarForm.controls['brand']?.touched) {
+              <p class="error-tip">This Input Is Required!</p>
+            }
+          </div>
+
+          <div class="form-item">
+            <label>Name</label>
+            <input type="text" placeholder="Name" formControlName="name" />
+
+            @if (postCarForm.controls['name']?.invalid && postCarForm.controls['name']?.touched) {
+              <p class="error-tip">This Input Is Required!</p>
+            }
+          </div>
+
+          <div class="form-item">
+            <label>Select a Type</label>
+
+            <select formControlName="type">
+              @for (type of listOfType; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
+            </select>
+
+            @if (postCarForm.controls['type']?.invalid && postCarForm.controls['type']?.touched) {
+              <p class="error-tip">This Input Is Required!</p>
+            }
+          </div>
+
+          <div class="form-item">
+            <label>Select a Transmission</label>
+
+            <select formControlName="transmission">
+              @for (t of listOfTransmission; track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select>
+
+            @if (postCarForm.controls['transmission']?.invalid && postCarForm.controls['transmission']?.touched) {
+              <p class="error-tip">This Input Is Required!</p>
+            }
+          </div>
+
+          <div class="form-item">
+            <label>Select a Color</label>
+
+            <select formControlName="color">
+              @for (color of listOfColor; track color) {
+                <option [value]="color">{{ color }}</option>
+              }
+            </select>
+
+            @if (postCarForm.controls['color']?.invalid && postCarForm.controls['color']?.touched) {
+              <p class="error-tip">This Input Is Required!</p>
+            }
+          </div>
+
+          <div class="form-item">
+            <label>Model Year</label>
+            <input type="number" placeholder="Model Year" formControlName="year" />
+
+            @if (postCarForm.controls['year']?.invalid && postCarForm.controls['year']?.touched) {
+              <p class="error-tip">This Input Is Required!</p>
+            }
+          </div>
+
+          <div class="form-item">
+            <label>Price</label>
+            <input type="text" placeholder="Price" formControlName="price" />
+
+            @if (postCarForm.controls['price']?.invalid && postCarForm.controls['price']?.touched) {
+              <p class="error-tip">This Input Is Required!</p>
+            }
+          </div>
+
+          <div class="form-item">
+            <label>Description</label>
+            <textarea rows="3" placeholder="Description" formControlName="description"></textarea>
+
+            @if (postCarForm.controls['description']?.invalid && postCarForm.controls['description']?.touched) {
+              <p class="error-tip">This Input Is Required!</p>
+            }
+          </div>
+
+          <button type="button" class="submit-button" (click)="postCar()">
+            Post Car
+          </button>
+
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

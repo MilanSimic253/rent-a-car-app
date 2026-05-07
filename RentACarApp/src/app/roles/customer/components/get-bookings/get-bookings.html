@@ -1,0 +1,55 @@
+<div style="padding-top: 25px;"></div>
+
+<div class="top-image">
+  <img src="../../../../../assets/images/1.jpg" alt="Top Image">
+</div>
+
+<div style="width: 92%; margin: 30px auto 0 auto;">
+
+  @if (isSpinning) {
+    <div class="spinner">
+      <p>Working...</p>
+    </div>
+  } @else {
+
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>From</th>
+          <th>To</th>
+          <th>Days</th>
+          <th>Price</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (booking of bookedCars; track booking.id) {
+
+          <tr>
+            <td>{{ booking.fromDate | date:'MMM d, y' }}</td>
+            <td>{{ booking.toDate | date:'MMM d, y' }}</td>
+            <td>{{ booking.days }}</td>
+            <td>${{ booking.amount }}</td>
+
+            <td>
+              <strong [ngStyle]="{
+                color: booking.bookCarStatus === 'APPROVED' ? '#28a745' :
+                       booking.bookCarStatus === 'REJECTED' ? '#dc3545' :
+                       '#ffc107'
+              }">
+                {{ booking.bookCarStatus }}
+              </strong>
+            </td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  }
+
+</div>

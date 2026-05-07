@@ -1,0 +1,38 @@
+<div class="top-image">
+  <img src="../../../../../assets/images/1.jpg" alt="Top Image">
+</div>
+
+<div class="container">
+  <div class="left-column">
+
+    @for (car of cars; track car.id) {
+
+      <div class="car-card">
+        <div class="car-image">
+          <img [src]="car.processedImg" alt="{{car.brand}} - {{car.name}}">
+        </div>
+
+        <div class="car-details">
+          <h3 class="car-title">{{car.brand}} - {{car.name}}</h3>
+          <p>{{car.description}}</p>
+          <hr>
+
+          <p>
+            Price: <b>{{car.price}}EUR</b> |
+            Color: <b>{{car.color}}</b> |
+            Year: <b>{{car.modelYear}}</b><br>
+
+            Transmission: <b>{{car.transmission}}</b> |
+            Type: <b>{{car.type}}</b>
+          </p>
+
+          <button class="book-btn" routerLink="/customer/book_car/{{car.id}}">
+            Book This Car
+          </button>
+        </div>
+      </div>
+
+    }
+
+  </div>
+</div>

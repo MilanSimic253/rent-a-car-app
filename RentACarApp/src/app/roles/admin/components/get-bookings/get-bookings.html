@@ -1,0 +1,65 @@
+<div class="top-image">
+  <img src="../../../../../assets/images/1.jpg" />
+</div>
+
+<div class="dashboard-container">
+
+  @if (isSpinning) {
+    <div class="spinner"><p>Working...</p></div>
+  }
+
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Days</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      @for (booking of bookedCars; track booking.id) {
+
+        <tr>
+          <td>{{ booking.username }}</td>
+          <td>{{ booking.email }}</td>
+          <td>{{ booking.fromDate | date:'MMM d, y' }}</td>
+          <td>{{ booking.toDate | date:'MMM d, y' }}</td>
+          <td>{{ booking.days }}</td>
+          <td>{{ booking.amount }}</td>
+
+          <td>
+            <strong
+              [ngClass]="{
+                approved: booking.bookCarStatus === 'APPROVED',
+                rejected: booking.bookCarStatus === 'REJECTED',
+                pending: booking.bookCarStatus === 'PENDING'
+              }"
+            >
+              {{ booking.bookCarStatus }}
+            </strong>
+          </td>
+
+          <td>
+            @if (booking.bookCarStatus === 'PENDING') {
+              <span class="action-buttons">
+                <button class="btn btn-approve" (click)="changeBookingStatus(booking.id,'Approve')">Approve</button>
+                <button class="btn btn-reject" (click)="changeBookingStatus(booking.id,'Reject')">Reject</button>
+              </span>
+            }
+          </td>
+
+        </tr>
+
+      }
+
+    </tbody>
+  </table>
+
+</div>

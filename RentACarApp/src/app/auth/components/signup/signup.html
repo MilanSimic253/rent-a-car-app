@@ -1,0 +1,86 @@
+<div class="top-image">
+  <img src="assets/images/1.jpg" />
+</div>
+
+<div class="bg">
+
+  @if (isSpinning) {
+    <div class="spinner">
+      <p>Working...</p>
+    </div>
+  } @else {
+
+    <div class="parent">
+      <div class="child">
+
+        <h1 class="title">Sign Up</h1>
+
+        <form [formGroup]="signupForm">
+
+          <div class="form-item">
+            <label for="email">E-mail</label>
+            <input id="email" type="text" placeholder="E-mail" formControlName="email" />
+
+            @if (signupForm.controls['email']?.invalid && signupForm.controls['email']?.touched) {
+              <small class="error-tip">The input is not a valid E-mail!</small>
+            }
+          </div>
+
+          <div class="form-item">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Password" formControlName="password" />
+
+            @if (signupForm.controls['password']?.invalid && signupForm.controls['password']?.touched) {
+              <small class="error-tip">
+
+                @if (signupForm.controls['password']?.hasError('required')) {
+                  Password is required!
+                } @else if (signupForm.controls['password']?.hasError('pattern')) {
+                  Password must contain 8 characters, including lowercase, uppercase,
+                  number, and special character.
+                }
+
+              </small>
+            }
+          </div>
+
+          <div class="form-item">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" type="password" placeholder="Confirm Password" formControlName="confirmPassword" />
+
+            @if (signupForm.controls['confirmPassword']?.invalid && signupForm.controls['confirmPassword']?.touched) {
+              <small class="error-tip">
+
+                @if (signupForm.controls['confirmPassword']?.hasError('required')) {
+                  Please confirm your password!
+                } @else if (signupForm.controls['confirmPassword']?.hasError('confirm')) {
+                  Passwords do not match!
+                }
+
+              </small>
+            }
+          </div>
+
+          <div class="form-item">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Name" formControlName="name" />
+
+            @if (signupForm.controls['name']?.invalid && signupForm.controls['name']?.touched) {
+              <small class="error-tip">Please input your name!</small>
+            }
+          </div>
+
+          <button type="button" class="btn" (click)="signup()" [disabled]="signupForm.invalid">
+            Register
+          </button>
+
+          <p class="register-text">
+            Or <a routerLink="/login">login now!</a>
+          </p>
+
+        </form>
+      </div>
+    </div>
+  }
+
+</div>

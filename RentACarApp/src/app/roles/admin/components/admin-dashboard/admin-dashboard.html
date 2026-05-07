@@ -1,0 +1,48 @@
+<div class="top-image">
+  <img src="../../../../../assets/images/1.jpg" />
+</div>
+
+<div class="dashboard-container">
+
+  <div class="cars-list-full">
+
+    @for (car of cars; track car.id) {
+
+      <div class="car-card">
+        <div class="car-row">
+
+          <div class="car-image">
+            <img [src]="car.processedImg" alt="Car image for {{car.brand}} - {{car.name}}">
+          </div>
+
+          <div class="car-details">
+            <h5 class="car-title">{{ car.brand }} - {{ car.name }}</h5>
+            <p class="car-description">{{ car.description }}</p>
+
+            <hr>
+
+            <p class="car-specs">
+              Price: <b>{{car.price}}EUR</b> -
+              Color: <b>{{car.color}}</b> -
+              Year: <b>{{car.modelYear | date:'yyyy'}}</b> -
+              Transmission: <b>{{car.transmission}}</b> -
+              Type: <b>{{car.type}}</b>
+            </p>
+
+            <hr>
+
+            <div class="car-actions">
+              <button class="btn btn-update" routerLink="/admin/car/{{car.id}}/edit">Update</button>
+              <button class="btn btn-delete" (click)="deleteCar(car.id)">Delete</button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    }
+
+  </div>
+
+</div>

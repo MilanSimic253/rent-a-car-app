@@ -1,0 +1,51 @@
+<div class="book-car-page">
+  <div class="book-car-container">
+
+    @if (isSpinning) {
+      <div class="spinner">
+        <p>Working...</p>
+      </div>
+    } @else {
+
+      <form [formGroup]="bookACarForm" class="book-form">
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="fromDate">From Date</label>
+            <input type="date" formControlName="fromDate" id="fromDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="toDate">To Date</label>
+            <input type="date" formControlName="toDate" id="toDate" />
+          </div>
+
+          <div class="form-group book-btn-container">
+            <button type="button" (click)="bookCar(bookACarForm.value)">Book Car</button>
+          </div>
+
+        </div>
+      </form>
+
+    }
+
+    <div class="car-image-container">
+      <img [src]="car.processedImg" alt="Car Image" />
+    </div>
+
+    <div class="car-details-container">
+      <h2>{{car.brand}} - {{car.name}}</h2>
+      <p>{{car.description}}</p>
+      <hr />
+      <p>
+        <b>Price:</b> Rs.{{car.price}} |
+        <b>Color:</b> {{car.color}} |
+        <b>Transmission:</b> {{car.transmission}} |
+        <b>Type:</b> {{car.type}} |
+        <b>Year:</b> {{car.modelYear | date:'yyyy'}}
+      </p>
+      <hr />
+    </div>
+
+  </div>
+</div>
